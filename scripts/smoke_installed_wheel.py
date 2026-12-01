@@ -14,7 +14,8 @@ def main():
         raise RuntimeError(f"Expected the installed wheel in the test environment, found {installed}")
     if metadata.version("szl-seismic-review") != service.app.version:
         raise RuntimeError("Distribution version differs from the served API version")
-    expected_routes = {"/", "/healthz", "/live", "/api/live/{source}", "/api/evidence"}
+    expected_routes = {"/", "/healthz", "/live", "/api/live/{source}", "/api/evidence",
+                       "/hazards", "/api/hazards/{source}", "/api/hazard-places"}
     missing = expected_routes - service.app.openapi()["paths"].keys()
     if missing:
         raise RuntimeError(f"Missing application routes: {sorted(missing)}")

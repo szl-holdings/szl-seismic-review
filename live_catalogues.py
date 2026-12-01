@@ -27,14 +27,14 @@ SOURCES = {
 }
 
 
-def _download(url):
+def download_https(url, allowed_hosts, *, timeout=4, max_seconds=9):
+    """Fetch a bounded response from an explicitly admitted HTTPS host without redirects."""
     parts = urlsplit(url)
-    allowed_hosts = {"earthquake.usgs.gov", "www.data.jma.go.jp", "ide.igp.gob.pe"}
     if parts.scheme != "https" or parts.netloc not in allowed_hosts:
         raise ValueError("Unexpected catalogue host")
     target = parts.path + ("?" + parts.query if parts.query else "")
-    deadline = time.monotonic() + 9
-    connection = http.client.HTTPSConnection(parts.netloc, timeout=4)
+    deadline = time.monotonic() + max_seconds
+    connection = http.client.HTTPSConnection(parts.netloc, timeout=timeout)
     try:
         connection.request("GET", target, headers={"User-Agent": "SZL-Seismic-Review/1.0"})
         response = connection.getresponse()
@@ -49,6 +49,10 @@ def _download(url):
         raise ValueError("Catalogue response exceeded time or size limit")
     finally:
         connection.close()
+
+
+def _download(url):
+    return download_https(url, {"earthquake.usgs.gov", "www.data.jma.go.jp", "ide.igp.gob.pe"})
 
 
 def _iso(moment):
@@ -186,19 +190,22 @@ _PARSERS = {"usgs": _usgs, "jma": _jma, "igp": _igp}
 class CatalogueCache:
     """Each source refreshes independently, at most once per interval per worker."""
 
+    sources = SOURCES
+    parsers = _PARSERS
+
     def __init__(self, read=_download, clock=time.monotonic, utcnow=None):
         self.read = read
         self.clock = clock
         self.utcnow = utcnow or (lambda: datetime.now(UTC))
-        self.locks = {source: Lock() for source in SOURCES}
+        self.locks = {source: Lock() for source in self.sources}
         self.next_attempt = {}
         self.last_good = {}
         self.replies = {}
 
     def get(self, source):
-        if source not in SOURCES:
+        if source not in self.sources:
             raise ValueError("Unknown catalogue")
-        label, scope, url, ttl = SOURCES[source]
+        label, scope, url, ttl = self.sources[source]
         with self.locks[source]:
             if self.clock() < self.next_attempt.get(source, float("-inf")):
                 return self.replies[source]
@@ -208,14 +215,14 @@ class CatalogueCache:
                     "retrieved_at": None, "published_at": None, "edition_date": None, "latest_event_at": None,
                     "last_attempt_at": stamp, "count": 0, "total_count": 0, "events": []}
             try:
-                events, metadata, warning = _PARSERS[source](self.read, now)
+                events, metadata, warning = self.parsers[source](self.read, now)
                 if len({r["id"] for r in events}) != len(events):
                     raise ValueError("Duplicate source record")
                 events.sort(key=lambda r: r["time_utc"], reverse=True)
                 visible = events[:MAX_EVENTS]
                 result = {**base, **metadata, "state": "stale" if warning else "fresh",
-                          "message": warning or "Agency catalogue retrieved.",
-                          "retrieved_at": _iso(self.utcnow()), "count": len(visible), "total_count": len(events),
+                          "message": warning or metadata.get("message") or "Agency catalogue retrieved.",
+                          "retrieved_at": _iso(self.utcnow()), "count": len(visible), "total_count": metadata.get("total_count", len(events)),
                           "latest_event_at": events[0]["time_utc"] if events else None, "events": visible}
                 self.last_good[source] = (self.clock(), result)
             except (OSError, http.client.HTTPException, ValueError, OverflowError, KeyError, TypeError,

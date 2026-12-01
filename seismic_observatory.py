@@ -236,7 +236,7 @@ def observatory_page(snapshot, source="usgs", region="world", *, auto=True):
 <body data-autorefresh="{int(auto)}">
 <a class="skip" href="#main">Skip to observatory</a>
 <header><div class="headinner"><a class="brand" href="/">SZL <span>Seismic Review</span></a>
-<nav aria-label="Workspace"><a href="/#catalogue">Review desk</a><a href="/live" aria-current="page">Observatory</a></nav>
+<nav aria-label="Workspace"><a href="/#catalogue">Review desk</a><a href="/live" aria-current="page">Observatory</a><a href="/hazards">World hazards</a></nav>
 </div></header>
 <main id="main">
 <div class="title-row"><div><h1>Earthquake observatory</h1><p>Explore reported earthquakes by location, magnitude and depth.</p></div>

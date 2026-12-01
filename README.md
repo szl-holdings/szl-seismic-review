@@ -6,7 +6,7 @@ colorTo: gray
 sdk: docker
 app_port: 7860
 license: apache-2.0
-short_description: Live 3D earthquake observatory and research review desk
+short_description: World hazard map, earthquake globe and seismic research
 ---
 
 # SZL Seismic Review
@@ -29,6 +29,18 @@ short_description: Live 3D earthquake observatory and research review desk
 An original SZL Holdings Python service and browser dashboard for studying **human confirmability of machine-catalogue earthquake detections**. The layout takes visual cues from the user-provided [BOb dashboard](https://bob.bzzzbx.com/dashboard.html); no BOb code or assets are included. The model and data path are based on a pinned, attributed [Meng et al. EarthArXiv preprint](https://eartharxiv.org/repository/view/14864/) and its [Zenodo dataset, version 1.1.0](https://doi.org/10.5281/zenodo.22059219).
 
 This is a **research pilot**. It does not determine whether an earthquake physically occurred, predict earthquakes, issue a hazard forecast, or validate a model for another region. The existing [a11oy seismic module](https://github.com/szl-holdings/a11oy/blob/main/a11oy_seismic.py) forecasts aftershock rates from USGS data; this repository handles a separate catalogue-quality question. `szl-lambda-gate` is not a scientific scoring dependency.
+
+## World hazard map
+
+The [world hazard map](https://szlholdings-szl-seismic-review.hf.space/hazards) displays reports from three public sources. Search for a country or place, filter by hazard or agency, and open the source record for the time and location it reported.
+
+| Source | Reporting window and meaning |
+| --- | --- |
+| [Global Disaster Alert and Coordination System (GDACS)](https://www.gdacs.org/feed_reference.aspx) | Weekly alert episodes. The map groups updates to the same GDACS event. The alert level is GDACS's assessment. |
+| [NASA EONET](https://eonet.gsfc.nasa.gov/docs/v3) | Open natural events in the 30-day query. EONET also tracks natural phenomena such as sea and lake ice. |
+| [IFRC GO](https://go.ifrc.org/emergencies/all) | Emergencies with reported starts in the past 30 UTC calendar days. The application screens the latest 100 agency records for named natural-hazard types. The register includes country-only reports. |
+
+The [place index (JSON)](https://szlholdings-szl-seismic-review.hf.space/api/hazard-places) lists every country or territory named in the returned records and retains reports that supply only a title or coordinates. Each record keeps its agency identifier. The same event can appear in multiple feeds. Areas with no matching records have unknown coverage. For local warnings, use the [WMO Severe Weather Information Centre](https://severeweather.wmo.int/) or the [WMO national alerting-authority register](https://alertingauthority.wmo.int/).
 
 ## Live earthquake observatory
 
