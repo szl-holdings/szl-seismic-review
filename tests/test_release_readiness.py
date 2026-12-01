@@ -301,3 +301,12 @@ def test_seismic_publication_uses_org_admitted_smoke_routes():
               for line in workflow.splitlines() if line.lstrip().startswith("smoke-paths:")]
     assert len(values) == 1
     assert json.loads(values[0]) == ["/", "/healthz", "/api/meta", "/api/summary", "/api/build-info", "/api/evidence"]
+
+
+def test_space_card_short_description_fits_hub_limit():
+    card = (Path(__file__).parents[1] / "README.md").read_text(encoding="utf-8")
+    metadata = card.split("---", 2)[1]
+    descriptions = [line.removeprefix("short_description:").strip()
+                    for line in metadata.splitlines() if line.startswith("short_description:")]
+    assert len(descriptions) == 1
+    assert 0 < len(descriptions[0]) <= 60

@@ -6,7 +6,7 @@ colorTo: gray
 sdk: docker
 app_port: 7860
 license: apache-2.0
-short_description: Live 3D earthquake observatory and seismic research review desk
+short_description: Live 3D earthquake observatory and research review desk
 ---
 
 # SZL Seismic Review
