@@ -344,10 +344,19 @@ async def smoke(base_url: str, output: Path, report: dict, *, live: bool = False
                     presentation = await page.evaluate("""() => {
                         const hero = getComputedStyle(document.querySelector('.hero'));
                         return {image: hero.backgroundImage, fill: hero.backgroundColor,
+                            targetSizes: [...document.querySelectorAll('.input,.select,.section-controls .btn')]
+                                .filter(element => element.getClientRects().length)
+                                .map(element => {
+                                    const {width, height} = element.getBoundingClientRect();
+                                    return {id: element.id, width, height};
+                                }),
                             controls: [...document.querySelectorAll('.btn,.row-button,.pager,.brand')].filter(e => e.getClientRects().length).map(e => ({text: e.textContent.trim(), height: e.getBoundingClientRect().height}))};
                     }""")
                     assert "radial-gradient(" in presentation["image"] and presentation["fill"] != "rgba(0, 0, 0, 0)", presentation
                     assert all(item["height"] >= 43.99 for item in presentation["controls"]), presentation
+                    target_sizes = presentation["targetSizes"]
+                    assert {"search-query", "catalogue-filter", "verdict-filter", "refresh-button"} <= {item["id"] for item in target_sizes}
+                    assert all(min(item["width"], item["height"]) >= 43.99 for item in target_sizes), (name, target_sizes)
                     report.setdefault("presentation", []).append({"viewport": name, **presentation})
                     await expect(page.locator("#search-query")).to_be_visible()
                     await expect(page.locator("#verdict-filter")).to_be_visible()
