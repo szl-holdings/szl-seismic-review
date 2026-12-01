@@ -30,6 +30,14 @@ An original SZL Holdings Python service and browser dashboard for studying **hum
 
 This is a **research pilot**. It does not determine whether an earthquake physically occurred, predict earthquakes, issue a hazard forecast, or validate a model for another region. The existing [a11oy seismic module](https://github.com/szl-holdings/a11oy/blob/main/a11oy_seismic.py) forecasts aftershock rates from USGS data; this repository handles a separate catalogue-quality question. `szl-lambda-gate` is not a scientific scoring dependency.
 
+## Explore the catalogue
+
+[Open the interactive review desk](https://szlholdings-szl-seismic-review.hf.space/#catalogue). Under **Published verdict**, choose **Unresolved** and open one of the 36 matching detections to see how the four reviewers voted. The reference panel contains 200 earthquake detections from the NE Japan forearc and 800 verdicts published by Meng and colleagues. The **SAMPLE** events and waveforms used to test the review workflow are synthetic.
+
+The [November 30, 2026 release run](https://github.com/szl-holdings/szl-seismic-review/actions/runs/46532107441) verified the deployed application at GitHub commit [`88ac1a73`](https://github.com/szl-holdings/szl-seismic-review/commit/88ac1a73d7b335624b84a29d1dba8c5bc816fb53), including catalogue search and export in a browser. The [live evidence endpoint](https://szlholdings-szl-seismic-review.hf.space/api/evidence) reports the source data checksums, model evaluation and running revision.
+
+To report a discrepancy, include the public detection ID, the filter you used and the running revision in a [GitHub issue](https://github.com/szl-holdings/szl-seismic-review/issues).
+
 ## What works
 
 - A checksum-verified, 200-event NE Japan forearc panel with 800 published reviewer verdicts, displayed with attribution and a three-state consensus.
