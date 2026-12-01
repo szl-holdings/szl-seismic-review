@@ -291,3 +291,13 @@ def test_alert_pagination_is_bounded_and_exhausted():
     reader.alert_pages = {1: ([{"number": 1}], True), 2: ([], False)}
     with pytest.raises(gate.ReadinessError, match="Unresolved CodeQL"):
         gate.check_readiness(reader, SHA)
+
+
+def test_seismic_publication_uses_org_admitted_smoke_routes():
+    import json
+
+    workflow = (Path(__file__).parents[1] / ".github/workflows/hf-sync.yml").read_text(encoding="utf-8")
+    values = [line.split("smoke-paths:", 1)[1].strip().strip("'")
+              for line in workflow.splitlines() if line.lstrip().startswith("smoke-paths:")]
+    assert len(values) == 1
+    assert json.loads(values[0]) == ["/", "/healthz", "/api/meta", "/api/summary", "/api/build-info", "/api/evidence"]

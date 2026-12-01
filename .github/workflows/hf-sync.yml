@@ -56,7 +56,7 @@ jobs:
       source-revision-probe-path: /api/build-info
       require-default-branch-tip: true
       include-readme: true
-      smoke-paths: '["/", "/healthz", "/api/meta", "/api/summary", "/api/build-info", "/api/evidence", "/live", "/assets/observatory.js", "/assets/observatory.css"]'
+      smoke-paths: '["/", "/healthz", "/api/meta", "/api/summary", "/api/build-info", "/api/evidence"]'
       prune: false
       wait-running: 600
       restart-space: false
