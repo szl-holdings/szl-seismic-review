@@ -190,7 +190,6 @@ def _rows(events, source):
 def observatory_page(snapshot, source="usgs", region="world", *, auto=True):
     """Render a complete read-only page. Source and camera are validated by the route."""
     label, area, homepage, _ = SOURCES[source]
-    camera_label = CAMERAS[region][0]
     state = snapshot["state"]
     state_label = {"fresh": "Feed fetched", "stale": "Stale feed", "unavailable": "Feed unavailable"}[state]
     events = snapshot["events"]
