@@ -9,3 +9,6 @@ work/
 *.db-*
 .env
 SOURCE_REVISION
+build/
+dist/
+*.egg-info/
