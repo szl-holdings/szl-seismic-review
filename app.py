@@ -17,7 +17,7 @@ import tempfile
 import uuid
 from collections import Counter, defaultdict
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
@@ -26,11 +26,14 @@ from typing import Any
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+
 if __package__:
+    from .command_routes import router as command_router
     from .hazard_routes import router as hazard_router
     from .live_routes import router as live_router
     from .review_store import BACKEND, HubDriver, SnapshotStore, StorageError, StorageUncertain
 else:
+    from command_routes import router as command_router
     from hazard_routes import router as hazard_router
     from live_routes import router as live_router
     from review_store import BACKEND, HubDriver, SnapshotStore, StorageError, StorageUncertain
@@ -87,7 +90,7 @@ EARTHARXIV_URL = "https://eartharxiv.org/repository/view/14864/"
 
 
 def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
 
 
 def digest_bytes(value: bytes) -> str:
@@ -607,9 +610,10 @@ def imported_card(row: sqlite3.Row) -> dict:
     }
 
 
-app = FastAPI(title="SZL Seismic Review", version="0.4.0", docs_url="/api/docs", redoc_url=None)
+app = FastAPI(title="SZL Seismic Review", version="0.5.0", docs_url="/api/docs", redoc_url=None)
 app.include_router(live_router)
 app.include_router(hazard_router)
+app.include_router(command_router)
 
 
 @app.exception_handler(StorageError)

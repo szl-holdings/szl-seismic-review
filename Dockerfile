@@ -10,7 +10,7 @@ RUN python -m pip install --no-cache-dir -r /app/requirements.txt
 COPY app.py /app/app.py
 COPY review_store.py /app/review_store.py
 COPY live_routes.py /app/live_routes.py
-COPY hazard_routes.py hazard_catalogues.py hazard_ifrc.py hazard_observatory.py /app/
+COPY command_observatory.py command_routes.py hazard_routes.py hazard_catalogues.py hazard_ifrc.py hazard_observatory.py /app/
 COPY live_catalogues.py /app/live_catalogues.py
 COPY seismic_observatory.py /app/seismic_observatory.py
 COPY seismic_coastlines.py /app/seismic_coastlines.py
