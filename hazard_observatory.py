@@ -55,7 +55,7 @@ def _agency_link(url, source):
                 and not parsed.username and not parsed.password and parsed.port in (None, 443)):
             return _h(url)
     except ValueError:
-        pass
+        return ""
     return ""
 
 

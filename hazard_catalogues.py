@@ -77,11 +77,13 @@ def _nasa_location(geometry):
         return None, None, "No reported coordinates"
     if geometry.get("type") == "Point":
         lon, lat = coords[:2]
-        return (*_coordinates(lat, lon), "Latest dated EONET observation point")
+        latitude, longitude = _coordinates(lat, lon)
+        return latitude, longitude, "Latest dated EONET observation point"
     if geometry.get("type") == "Polygon":
         # A supplied exterior vertex lies on the boundary even for concave or dateline-crossing areas.
         lon, lat = coords[0][0][:2]
-        return (*_coordinates(lat, lon), "Approximate marker at the first exterior polygon vertex")
+        latitude, longitude = _coordinates(lat, lon)
+        return latitude, longitude, "Approximate marker at the first exterior polygon vertex"
     return None, None, "Geometry type has no supported map marker"
 
 
@@ -152,7 +154,8 @@ def _gdacs_location(item):
         lon = item.findtext(_GEO + "Point/" + _GEO + "long")
         if lat is None and lon is None:
             return None, None, "No reported coordinates"
-    return (*_coordinates(lat, lon), "GDACS representative point for the reported event")
+    latitude, longitude = _coordinates(lat, lon)
+    return latitude, longitude, "GDACS representative point for the reported event"
 
 
 # ISO country/territory names whose internal comma also occurs in GDACS's free-text lists.

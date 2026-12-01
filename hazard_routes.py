@@ -38,7 +38,7 @@ def hazard_feed(source: Provider):
 async def world_hazards(source: Selection = "all", hazard: Annotated[str, Query(max_length=100)] = "all",
                         q: Annotated[str, Query(max_length=160)] = "", auto: bool = True):
     snapshots = await _snapshots(source)
-    return HTMLResponse(hazard_page(snapshots, source, hazard, q=q, auto=auto), headers=NO_STORE)
+    return HTMLResponse(hazard_page(snapshots, source, hazard, q=q, auto=(auto is True)), headers=NO_STORE)
 
 
 @router.get("/api/hazard-places")
