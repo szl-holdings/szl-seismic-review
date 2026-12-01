@@ -344,13 +344,19 @@ async def smoke(base_url: str, output: Path, report: dict, *, live: bool = False
                     presentation = await page.evaluate("""() => {
                         const hero = getComputedStyle(document.querySelector('.hero'));
                         return {image: hero.backgroundImage, fill: hero.backgroundColor,
-                            controls: [...document.querySelectorAll('.btn,.row-button,.pager,.brand,.input,.select')].filter(e => e.getClientRects().length).map(e => ({text: e.textContent.trim(), height: e.getBoundingClientRect().height}))};
+                            controls: [...document.querySelectorAll('.btn,.row-button,.pager,.brand')].filter(e => e.getClientRects().length).map(e => ({text: e.textContent.trim(), height: e.getBoundingClientRect().height}))};
                     }""")
                     assert "radial-gradient(" in presentation["image"] and presentation["fill"] != "rgba(0, 0, 0, 0)", presentation
                     assert all(item["height"] >= 43.99 for item in presentation["controls"]), presentation
                     report.setdefault("presentation", []).append({"viewport": name, **presentation})
-                    await expect(page.locator("#search-query")).to_be_visible()
-                    await expect(page.locator("#verdict-filter")).to_be_visible()
+                    for field_id in (
+                        "search-query", "catalogue-filter", "verdict-filter", "operator-token",
+                        "import-catalogue", "import-region", "import-file", "custody-query",
+                    ):
+                        field = page.locator(f"#{field_id}")
+                        await expect(field).to_be_visible()
+                        box = await field.bounding_box()
+                        assert box and min(box["width"], box["height"]) >= 44, (name, field_id, box)
                     await expect(page.locator("#export-button")).to_be_visible()
                     await page.screenshot(path=str(output / f"{name}.png"), full_page=True, animations="disabled", timeout=60000)
                 await page.locator("#detection-rows [data-record]").first.click()
