@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "szl-seismic-review"
-version = "0.3.0"
-description = "Evidence-bound seismic catalogue review pilot with blinded human review and calibrated Japan-panel research baseline"
+version = "0.4.0"
+description = "Global earthquake and natural-hazard observatories with an attributed Japan seismic research panel"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0 AND CC-BY-4.0"
@@ -16,6 +16,7 @@ license-files = ["LICENSE", "NOTICE", "data/*LICENSE*", "frontend/szl/SOURCE.jso
 [project.urls]
 Homepage = "https://huggingface.co/spaces/SZLHOLDINGS/szl-seismic-review"
 "Live application" = "https://szlholdings-szl-seismic-review.hf.space/live"
+"World hazards" = "https://szlholdings-szl-seismic-review.hf.space/hazards"
 "Release evidence" = "https://szlholdings-szl-seismic-review.hf.space/api/evidence"
 Repository = "https://github.com/szl-holdings/szl-seismic-review"
 

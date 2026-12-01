@@ -27,9 +27,11 @@ from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 if __package__:
+    from .hazard_routes import router as hazard_router
     from .live_routes import router as live_router
     from .review_store import BACKEND, HubDriver, SnapshotStore, StorageError, StorageUncertain
 else:
+    from hazard_routes import router as hazard_router
     from live_routes import router as live_router
     from review_store import BACKEND, HubDriver, SnapshotStore, StorageError, StorageUncertain
 
@@ -605,8 +607,9 @@ def imported_card(row: sqlite3.Row) -> dict:
     }
 
 
-app = FastAPI(title="SZL Seismic Review", version="0.3.0", docs_url="/api/docs", redoc_url=None)
+app = FastAPI(title="SZL Seismic Review", version="0.4.0", docs_url="/api/docs", redoc_url=None)
 app.include_router(live_router)
+app.include_router(hazard_router)
 
 
 @app.exception_handler(StorageError)

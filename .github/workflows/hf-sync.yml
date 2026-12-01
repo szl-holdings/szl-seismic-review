@@ -100,6 +100,10 @@ jobs:
         env:
           SOURCE_SHA: ${{ github.sha }}
         run: python scripts/verify_seismic_live_release.py "$SOURCE_SHA" --out artifacts/live-catalogues.json
+      - name: Verify hosted hazard sources, register and place index
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: python scripts/verify_world_hazards.py https://szlholdings-szl-seismic-review.hf.space --sha "$SOURCE_SHA" --out artifacts/world-hazards.json
       - name: Retain runtime observations including failures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -109,6 +113,7 @@ jobs:
             artifacts/runtime-verification.json
             artifacts/write-guards.json
             artifacts/live-catalogues.json
+            artifacts/world-hazards.json
             artifacts/live-browser/
           if-no-files-found: error
           retention-days: 30
