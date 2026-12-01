@@ -223,7 +223,7 @@ footer{color:var(--text-ghost);font-size:var(--text-xs);padding:10px 0}
 
 /* Compact controls retain a full target for keyboard, pointer, and touch users.
    The canonical action roles now own primary-button contrast in every state. */
-.nav-item,.row-button,.pager,.review-actions button,.drawer input,.btn,.brand,.evidence-json{min-height:var(--target-size-coarse)}
+.nav-item,.row-button,.pager,.review-actions button,.drawer input,.input,.select,.btn,.brand,.evidence-json{min-height:var(--target-size-coarse)}
 .close-btn{min-width:var(--target-size-coarse);min-height:var(--target-size-coarse)}
 .feature-details summary,.hash-details summary{min-height:var(--target-size-coarse);padding-block:12px}
 
