@@ -23,6 +23,16 @@ jobs:
         run: |
           python -m compileall -q app.py review_store.py scripts tests
           python -m pytest -q tests
+      - name: Build both distributions and smoke test the installed wheel
+        run: |
+          python -m pip install --disable-pip-version-check "build>=1.2" "twine>=6.1"
+          python -m build --outdir "$RUNNER_TEMP/seismic-dist"
+          python -m twine check --strict "$RUNNER_TEMP"/seismic-dist/*
+          python -m venv "$RUNNER_TEMP/seismic-wheel"
+          "$RUNNER_TEMP/seismic-wheel/bin/python" -I -m pip install "$RUNNER_TEMP"/seismic-dist/*.whl
+          "$RUNNER_TEMP/seismic-wheel/bin/python" -I -m pip check
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/seismic-wheel/bin/python" -I "$GITHUB_WORKSPACE/scripts/smoke_installed_wheel.py"
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 15

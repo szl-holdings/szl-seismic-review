@@ -56,7 +56,7 @@ jobs:
       source-revision-probe-path: /api/build-info
       require-default-branch-tip: true
       include-readme: true
-      smoke-paths: '["/", "/healthz", "/api/meta", "/api/summary", "/api/build-info", "/api/evidence"]'
+      smoke-paths: '["/", "/healthz", "/api/meta", "/api/summary", "/api/build-info", "/api/evidence", "/live", "/assets/observatory.js", "/assets/observatory.css"]'
       prune: false
       wait-running: 600
       restart-space: false
@@ -96,6 +96,10 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
           EXPECTED_MODE: ${{ inputs.mode }}
         run: python tests/browser_smoke.py --live --sha "$SOURCE_SHA" --mode "$EXPECTED_MODE" --output-dir artifacts/live-browser
+      - name: Verify the three hosted agency feeds and public globe
+        env:
+          SOURCE_SHA: ${{ github.sha }}
+        run: python scripts/verify_seismic_live_release.py "$SOURCE_SHA" --out artifacts/live-catalogues.json
       - name: Retain runtime observations including failures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -104,6 +108,7 @@ jobs:
           path: |
             artifacts/runtime-verification.json
             artifacts/write-guards.json
+            artifacts/live-catalogues.json
             artifacts/live-browser/
           if-no-files-found: error
           retention-days: 30

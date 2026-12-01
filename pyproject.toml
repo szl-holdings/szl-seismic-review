@@ -4,20 +4,34 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "szl-seismic-review"
-version = "0.1.0"
+version = "0.3.0"
 description = "Evidence-bound seismic catalogue review pilot with blinded human review and calibrated Japan-panel research baseline"
 readme = "README.md"
 requires-python = ">=3.11"
-license = "Apache-2.0"
+license = "Apache-2.0 AND CC-BY-4.0"
 authors = [{ name = "Stephen Lutar", email = "stephen@szlholdings.com" }]
-dependencies = ["fastapi==0.165.0", "uvicorn==0.54.0", "huggingface-hub==2.5.0"]
+dynamic = ["dependencies"]
+license-files = ["LICENSE", "NOTICE", "data/*LICENSE*", "frontend/szl/SOURCE.json"]
 
 [project.urls]
-Homepage = "https://a-11-oy.com"
+Homepage = "https://huggingface.co/spaces/SZLHOLDINGS/szl-seismic-review"
+"Live application" = "https://szlholdings-szl-seismic-review.hf.space/live"
+"Release evidence" = "https://szlholdings-szl-seismic-review.hf.space/api/evidence"
 Repository = "https://github.com/szl-holdings/szl-seismic-review"
 
 [tool.setuptools]
-py-modules = ["app", "review_store"]
+packages = ["szl_seismic_review"]
+package-dir = {"szl_seismic_review" = "."}
+include-package-data = false
+
+[tool.setuptools.package-data]
+szl_seismic_review = ["frontend/*", "frontend/szl/*", "frontend/szl/logos/*", "data/*", "models/*.json", "models/receipts/*.json", "models/receipts/*.harness.py"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.szl.release]
+import_names = ["szl_seismic_review"]
 
 [tool.ruff]
 line-length = 120

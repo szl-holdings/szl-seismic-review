@@ -54,3 +54,11 @@ The readback requires a different process boot ID, unchanged source and Hub revi
 ## Recovery
 
 Set `SZL_REVIEW_ACTIVATION=read-only` to stop new writes while retaining authenticated recovery reads. On a 503 with UNKNOWN outcome, compare custodian receipt and case reads before retrying an action. Do not rewrite the main dataset to clear an error or initialize an empty local database. Investigate the exact immutable snapshot and preserve failed evidence. Credential rotation, restoring an older snapshot, or changing the data schema requires an explicit migration/recovery procedure; automatic history pruning and rollback are not implemented.
+
+## Python distribution
+
+The distribution name is `szl-seismic-review`. The installed ASGI application is `szl_seismic_review.app:app`. Start it with `python -m uvicorn szl_seismic_review.app:app --host 127.0.0.1 --port 7860` in the environment where the wheel is installed. The wheel includes the published panel, model, training receipt, frontend assets and attribution. The workstation's Docker and source-checkout launch commands continue to use `app:app`.
+
+To qualify a candidate, build both distributions with `python -m build`, install the wheel in a new virtual environment and run `scripts/smoke_installed_wheel.py` with that environment's Python in isolated mode from outside the checkout. The test compares the installed data, model and frontend bytes with the release checkout and loads the application and its published panel.
+
+For the first public release, an administrator of the [SZL Holdings PyPI organization](https://pypi.org/org/szl-holdings/) registers an organization-owned pending trusted publisher for project `szl-seismic-review`, GitHub repository `szl-holdings/szl-seismic-review`, workflow `publish-pypi.yml` and environment `pypi`. Confirm organization ownership and the publisher configuration before publishing. After CI and CodeQL pass for the exact main commit, publish a GitHub Release tagged `v<project version>` at that commit. The release workflow validates the artifacts, binds the version to the tag and uploads them using PyPI's short-lived OIDC credentials. PR and main pushes exercise the build and packaging checks. A public package release is verified by the PyPI distribution files and their provenance attestations.

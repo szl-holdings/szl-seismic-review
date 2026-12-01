@@ -6,7 +6,7 @@ colorTo: gray
 sdk: docker
 app_port: 7860
 license: apache-2.0
-short_description: Evidence-bound earthquake catalogue review research pilot
+short_description: Live 3D earthquake observatory and seismic research review desk
 ---
 
 # SZL Seismic Review
@@ -29,6 +29,12 @@ short_description: Evidence-bound earthquake catalogue review research pilot
 An original SZL Holdings Python service and browser dashboard for studying **human confirmability of machine-catalogue earthquake detections**. The layout takes visual cues from the user-provided [BOb dashboard](https://bob.bzzzbx.com/dashboard.html); no BOb code or assets are included. The model and data path are based on a pinned, attributed [Meng et al. EarthArXiv preprint](https://eartharxiv.org/repository/view/14864/) and its [Zenodo dataset, version 1.1.0](https://doi.org/10.5281/zenodo.22059219).
 
 This is a **research pilot**. It does not determine whether an earthquake physically occurred, predict earthquakes, issue a hazard forecast, or validate a model for another region. The existing [a11oy seismic module](https://github.com/szl-holdings/a11oy/blob/main/a11oy_seismic.py) forecasts aftershock rates from USGS data; this repository handles a separate catalogue-quality question. `szl-lambda-gate` is not a scientific scoring dependency.
+
+## Live earthquake observatory
+
+[Open the live globe](https://szlholdings-szl-seismic-review.hf.space/live) to rotate the Earth, view reported depths, and inspect an agency's event list. Choose the USGS worldwide feed (M2.5+, past seven days), Japan's latest JMA provisional daily list, or Peru's latest 100 IGP/CENSIS reports. Each view shows its own reporting window, retrieval status and source links. The source can revise a report. The globe plots epicentres at the surface, and depth is measured in kilometres.
+
+The read-only JSON endpoints are [/api/live/usgs](https://szlholdings-szl-seismic-review.hf.space/api/live/usgs), [/api/live/jma](https://szlholdings-szl-seismic-review.hf.space/api/live/jma), and [/api/live/igp](https://szlholdings-szl-seismic-review.hf.space/api/live/igp). Stale responses identify their last retrieval, and an unavailable feed returns HTTP 503. These external reports have no SZL human verdict or model score.
 
 ## Explore the catalogue
 

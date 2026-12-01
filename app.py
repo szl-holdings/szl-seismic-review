@@ -13,6 +13,7 @@ import math
 import os
 import re
 import sqlite3
+import tempfile
 import uuid
 from collections import Counter, defaultdict
 from contextlib import contextmanager
@@ -25,14 +26,20 @@ from typing import Any
 from fastapi import FastAPI, Header, HTTPException, Query, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from review_store import BACKEND, HubDriver, SnapshotStore, StorageError, StorageUncertain
+if __package__:
+    from .live_routes import router as live_router
+    from .review_store import BACKEND, HubDriver, SnapshotStore, StorageError, StorageUncertain
+else:
+    from live_routes import router as live_router
+    from review_store import BACKEND, HubDriver, SnapshotStore, StorageError, StorageUncertain
 
 
 ROOT = Path(__file__).resolve().parent
 PROCESS_BOOT_ID = uuid.uuid4().hex
 DATA = ROOT / "data"
 MODEL_PATH = ROOT / "models/japan_assoc_logistic_v1.json"
-DEFAULT_DB_PATH = ROOT / "work/review.sqlite3" if os.name == "nt" else Path("/tmp/szl-seismic-review.sqlite3")
+DEFAULT_DB_PATH = (ROOT / "work/review.sqlite3" if os.name == "nt" and not __package__
+                   else Path(tempfile.gettempdir()) / "szl-seismic-review.sqlite3")
 DB_PATH = Path(os.environ.get("SZL_REVIEW_DB_PATH", str(DEFAULT_DB_PATH)))
 WRITE_TOKEN = os.environ.get("SZL_REVIEW_WRITE_TOKEN", "")
 CUSTODIAN_ID = os.environ.get("SZL_REVIEW_CUSTODIAN_ID", "operator")
@@ -598,7 +605,8 @@ def imported_card(row: sqlite3.Row) -> dict:
     }
 
 
-app = FastAPI(title="SZL Seismic Review", version="0.2.0", docs_url="/api/docs", redoc_url=None)
+app = FastAPI(title="SZL Seismic Review", version="0.3.0", docs_url="/api/docs", redoc_url=None)
+app.include_router(live_router)
 
 
 @app.exception_handler(StorageError)
