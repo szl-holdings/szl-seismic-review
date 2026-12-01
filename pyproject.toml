@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "szl-seismic-review"
-version = "0.4.0"
+version = "0.5.0"
 description = "Global earthquake and natural-hazard observatories with an attributed Japan seismic research panel"
 readme = "README.md"
 requires-python = ">=3.11"
