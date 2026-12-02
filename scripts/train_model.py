@@ -45,6 +45,11 @@ def canonical_json(value: dict) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
+def write_json_lf(path: Path, value: dict) -> None:
+    """Use the same artifact bytes on Linux and Windows (no CRLF translation)."""
+    path.write_bytes((json.dumps(value, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+
+
 def write_training_receipt(artifact: dict, model_path: Path, training_loss: float) -> Path:
     directory = ROOT / "models/receipts"
     directory.mkdir(parents=True, exist_ok=True)
@@ -81,7 +86,7 @@ def write_training_receipt(artifact: dict, model_path: Path, training_loss: floa
     receipt["receipt_sha256"] = hashlib.sha256(canonical_json(receipt)).hexdigest()
     path = directory / f"train-{receipt['sequence']:04d}.json"
     path.with_suffix(".harness.py").write_bytes(Path(__file__).read_bytes())
-    path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    write_json_lf(path, receipt)
     return path
 
 
@@ -204,7 +209,7 @@ def train() -> dict:
     }
     output = ROOT / "models/japan_assoc_logistic_v1.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(artifact, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    write_json_lf(output, artifact)
     write_training_receipt(artifact, output, float(log_loss(y, pipeline.predict_proba(X)[:, 1])))
     return artifact
 
