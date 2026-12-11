@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allowlist SHA256 digests of vendored brand-kit assets in SOURCE.json manifests"
+regexTarget = "match"
+regexes = [
+    '''szl-tokens\.css": "[0-9a-f]{64}"''',
+    '''tokens\.json": "[0-9a-f]{64}"'''
+]
