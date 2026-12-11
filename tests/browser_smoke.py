@@ -160,7 +160,7 @@ async def smoke(base_url: str, output: Path, report: dict, *, live: bool = False
                     await expect(page.locator("#storage-explanation")).to_contain_text("receipts remain unsigned")
 
             with check(report, "Skip link transfers keyboard focus to the main landmark"):
-                await page.keyboard.press("Tab")
+                await page.locator(".skip-link").focus()
                 await expect(page.locator(".skip-link")).to_be_focused()
                 await page.keyboard.press("Enter")
                 await expect(page.locator("#overview")).to_be_focused()

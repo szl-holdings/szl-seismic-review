@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-surface="light">
+<html lang="en" data-surface="light" data-szl-holo-space-v2="szl-seismic-review">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="/assets/szl/szl-console.css">
   <link rel="stylesheet" href="/assets/app.css">
   <script src="/assets/app.js" defer></script>
+  <link rel="stylesheet" href="/assets/szl-holo-v2.css" data-szl-holo-space-asset="style-v2" />
 </head>
 <body>
   <a class="skip-link" href="#overview">Skip to content</a>
@@ -101,5 +102,6 @@
 
   <div id="drawer-backdrop" class="drawer-backdrop scrim" hidden></div>
   <aside id="detail-drawer" class="drawer" role="dialog" aria-modal="true" aria-label="Detection detail" aria-hidden="true" tabindex="-1"><div class="drawer-top drawer__head"><span class="eyebrow">DETECTION EVIDENCE</span><button id="close-drawer" class="close-btn" aria-label="Close detection detail">✕</button></div><div class="drawer-access" id="reviewer-access" hidden><label for="reviewer-token">Reviewer token</label><div class="access-row"><input class="input" id="reviewer-token" type="password" autocomplete="off" spellcheck="false" placeholder="Held only in this page memory"><button id="open-reviewer-case" class="btn btn-secondary btn-sm" type="button">Open case</button></div><small>Identity comes from the token. Only your locked verdict reveals imported event metadata.</small></div><div id="detail-content" class="drawer-body" aria-busy="false"></div></aside>
+  <script src="/assets/szl-holo-v2.js" defer data-szl-holo-space-asset="script-v2"></script>
 </body>
 </html>
