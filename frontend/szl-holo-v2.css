@@ -795,7 +795,7 @@ html[data-szl-holo="v2"] .szl-holo-scroll-button {
 
 @media (min-width: 761px) {
   /* Preserve the native fixed sidebar clearance on shell-owned pages. */
-  html[data-szl-holo="v2"]:has(.side) .content {
+  html[data-szl-holo="v2"]:has(.sidebar, .side) .content {
     margin-left: 15rem !important;
     margin-right: auto !important;
   }
