@@ -794,10 +794,11 @@ html[data-szl-holo="v2"] .szl-holo-scroll-button {
 }
 
 @media (min-width: 761px) {
-  /* Preserve the native fixed sidebar clearance on shell-owned pages. */
+  /* Preserve the native fixed sidebar content frame on shell-owned pages. */
   html[data-szl-holo="v2"]:has(.sidebar, .side) .content {
+    width: auto !important;
     margin-left: 15rem !important;
-    margin-right: auto !important;
+    margin-right: 0 !important;
   }
 }
 
