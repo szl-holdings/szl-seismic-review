@@ -236,7 +236,7 @@
   }
 
   function addSkipLink() {
-    if (document.querySelector(".szl-holo-skip, [data-szl-holo-skip]")) return;
+    if (document.querySelector(".szl-holo-skip, [data-szl-holo-skip], a.skip-link, a.skip[href]")) return;
     if (document.documentElement.dataset.szlShellOwner === "homepage" &&
         document.querySelector('.skip-link[href="#main"]')) return;
     const main = document.querySelector("main, [role='main'], .content");
@@ -276,6 +276,7 @@
     if (
       document.documentElement.dataset.szlShellOwner === "homepage" ||
       hasProductCommandBar() ||
+      document.querySelector(".sidebar, [data-szl-native-shell]") ||
       document.querySelector(".szl-holo-rail") ||
       document.documentElement.hasAttribute("data-szl-holo-no-rail")
     ) return;
