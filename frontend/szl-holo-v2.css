@@ -793,6 +793,14 @@ html[data-szl-holo="v2"] .szl-holo-scroll-button {
   }
 }
 
+@media (min-width: 761px) {
+  /* Preserve the native fixed sidebar clearance on shell-owned pages. */
+  html[data-szl-holo="v2"]:has(.side) .content {
+    margin-left: 15rem !important;
+    margin-right: auto !important;
+  }
+}
+
 @media (max-width: 760px) {
   :root { --szl-holo-rail-height: 112px; }
   #szl-holo-ambient { opacity: .22; }
