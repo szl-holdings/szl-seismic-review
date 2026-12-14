@@ -30,6 +30,10 @@ An original SZL Holdings Python service and browser dashboard for studying **hum
 
 This is a **research pilot**. It does not determine whether an earthquake physically occurred, predict earthquakes, issue a hazard forecast, or validate a model for another region. The existing [a11oy seismic module](https://github.com/szl-holdings/a11oy/blob/main/a11oy_seismic.py) forecasts aftershock rates from USGS data; this repository handles a separate catalogue-quality question. `szl-lambda-gate` is not a scientific scoring dependency.
 
+## Scope and data boundary
+
+This research pilot studies human confirmability of machine-catalogue earthquake detections. Its model and data path are based on the pinned, attributed Meng et al. EarthArXiv preprint and Zenodo dataset version 1.1.0. No BOb code or assets are included. Clinical scope is UNKNOWN; no PHI, patient-data, or synthetic-only boundary is stated.
+
 ## World hazard map
 
 The [world hazard map](https://szlholdings-szl-seismic-review.hf.space/hazards) displays reports from three public sources. Search for a country or place, filter by hazard or agency, and open the source record for the time and location it reported.
@@ -73,6 +77,14 @@ The published archive does **not** contain continuous waveform traces, so the 20
 ## Run locally
 
 Python 3.12 or newer is required by the pinned scientific dependencies in `requirements-dev.txt`. From this directory:
+
+## What this is NOT
+
+- It does not determine whether an earthquake physically occurred.
+- It does not predict earthquakes or issue a hazard forecast.
+- It does not validate a model for another region.
+- The 72-hour attention layer is not a validated disaster prediction.
+- Areas with no matching hazard-map records have unknown coverage.
 
 ```bash
 python -m venv .venv
