@@ -175,6 +175,7 @@ def verify(source, reader, report, root=ROOT, expected_mode="read-only"):
     def binding():
         value = reader.json(HOST + "/api/build-info")
         require(value.get("build", {}).get("revision") == source, "Runtime source mismatch.")
+        require(value["build"].get("state") == "OBSERVED", "Runtime build state must be OBSERVED.")
         require(value.get("evidence_class") == "DECLARED" and value.get("receipt_minted") is False,
                 "Runtime binding evidence or read semantics mismatch.")
         require(value.get("source_repository") == REPOSITORY, "Source repository mismatch.")
