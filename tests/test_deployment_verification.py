@@ -24,7 +24,7 @@ class FakeReader:
         receipt_bytes = (probe.ROOT / "models/receipts/train-0001.json").read_bytes()
         receipt = json.loads(receipt_bytes)
         manifest = json.loads((probe.ROOT / "data/source_manifest.json").read_bytes())
-        build = {"build": {"revision": SHA}, "evidence_class": "DECLARED", "receipt_minted": False,
+        build = {"build": {"state": "OBSERVED", "revision": SHA}, "evidence_class": "DECLARED", "receipt_minted": False,
                  "source_repository": probe.REPOSITORY}
         self.responses = {
             probe.HUB: {"id": probe.SPACE, "host": probe.HOST, "sha": "b" * 40,
