@@ -46,7 +46,7 @@ jobs:
   publish:
     needs: readiness
     if: github.repository == 'szl-holdings/szl-seismic-review' && github.ref == 'refs/heads/main'
-    uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy-seismic.yml@70b385e4e3e4ddb65085c1dff350bd4e283b6f17
+    uses: szl-holdings/.github/.github/workflows/reusable-hf-deploy-seismic.yml@12fd7665c0b925b636efcbecc68c21483d4fa60a
     with:
       hf-repo: SZLHOLDINGS/szl-seismic-review
       ref: ${{ github.sha }}
